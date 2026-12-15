@@ -144,10 +144,18 @@ async function main() {
 		page.close();
 		console.log(`wrote ${out} (${WIDTH}x${height})`);
 	} finally {
-		if (chrome)
+		if (chrome && chrome.exitCode === null) {
+			// Wait for Chrome to exit, so it stops writing to its profile.
+			const exited = new Promise((resolve) => chrome.on('exit', resolve));
 			chrome.kill();
+			await Promise.race([exited, sleep(5000)]);
+		}
 		server.kill();
-		rmSync(profile, { recursive: true, force: true, maxRetries: 3 });
+		try {
+			rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+		} catch (err) {
+			console.error(`screenshot: could not remove ${profile}: ${err.message}`);
+		}
 	}
 }
 
