@@ -1,0 +1,34 @@
+{
+  "name": "meterpane",
+  "version": "0.1.0",
+  "description": "A small live dashboard for a machine's CPU, memory and disk use, served by a zero-dependency Node.js server.",
+  "keywords": [
+    "dashboard",
+    "system-monitor",
+    "cpu",
+    "memory",
+    "disk",
+    "server-sent-events"
+  ],
+  "license": "MIT",
+  "author": "Naandam Dariem",
+  "type": "module",
+  "bin": {
+    "meterpane": "bin/meterpane.js"
+  },
+  "main": "src/server.js",
+  "files": [
+    "bin/",
+    "src/",
+    "public/",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/meterpane.js",
+    "test": "node --test",
+    "check": "node scripts/check-syntax.js"
+  }
+}

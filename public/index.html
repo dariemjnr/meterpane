@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>meterpane</title>
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="/style.css">
+	<script type="module" src="/app.js"></script>
+</head>
+<body>
+	<header class="top">
+		<div>
+			<h1 id="hostname">meterpane</h1>
+			<p class="meta" id="system">Connecting…</p>
+		</div>
+		<p class="status" id="status" data-state="connecting" role="status">Connecting</p>
+	</header>
+
+	<main class="grid">
+		<section class="card" aria-labelledby="cpu-title">
+			<h2 id="cpu-title">CPU</h2>
+			<p class="big"><span id="cpu-percent">–</span></p>
+			<p class="detail" id="cpu-detail">&nbsp;</p>
+			<svg class="spark" id="cpu-spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+				<polyline points=""></polyline>
+			</svg>
+			<p class="caption" id="cpu-caption">Last 5 minutes</p>
+			<div class="cores" id="cores" aria-label="Use per core"></div>
+		</section>
+
+		<section class="card" aria-labelledby="mem-title">
+			<h2 id="mem-title">Memory</h2>
+			<p class="big"><span id="mem-percent">–</span></p>
+			<p class="detail" id="mem-detail">&nbsp;</p>
+			<svg class="spark" id="mem-spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+				<polyline points=""></polyline>
+			</svg>
+			<p class="caption">Last 5 minutes</p>
+			<div class="row" id="swap-row" hidden>
+				<div class="row-head"><span>Swap</span><span id="swap-detail"></span></div>
+				<div class="bar" id="swap-bar" role="progressbar" aria-label="Swap" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+			</div>
+		</section>
+
+		<section class="card wide" aria-labelledby="disk-title">
+			<h2 id="disk-title">Disks</h2>
+			<div id="disks"></div>
+		</section>
+	</main>
+</body>
+</html>
