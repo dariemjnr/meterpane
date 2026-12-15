@@ -35,7 +35,7 @@ on Linux with Node.js 20, 22 and 24, and on macOS and Windows with Node.js 22.
 | `public/app.js` | Drawing the page from live updates |
 | `public/format.js` | Formatting numbers, shared by the page and the tests |
 | `test/` | Tests for each of the above |
-| `scripts/screenshot.sh` | Takes a screenshot with headless Chrome |
+| `scripts/screenshot.js` | Takes the README screenshot with headless Chrome (Node.js 22+) |
 
 ## Ideas for a first change
 
