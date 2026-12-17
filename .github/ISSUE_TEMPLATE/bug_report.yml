@@ -1,0 +1,56 @@
+name: Bug report
+description: meterpane showed a wrong number, the page broke, or the server failed.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report this.
+  - type: textarea
+    id: command
+    attributes:
+      label: What you ran
+      description: The full command you started meterpane with.
+      placeholder: node bin/meterpane.js --interval 1
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: What the page or `/api/stats` showed, or the error. A screenshot helps for page problems.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: For a wrong number, say what another tool showed (for example top, Task Manager or Activity Monitor).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: meterpane version
+      description: The output of `meterpane --version`, or the commit you ran.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and Node.js version
+      description: For example "Windows 11, Node.js 22.11". `node --version` shows Node's.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      description: Only needed if the problem is in the page.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's [Code of Conduct](https://github.com/dariemjnr/meterpane/blob/main/CODE_OF_CONDUCT.md).
+          required: true

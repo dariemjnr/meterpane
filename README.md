@@ -147,6 +147,8 @@ These are known gaps in version 0.1, and good places to start contributing:
 
 Bug reports, ideas and pull requests are welcome. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for how to run, test and send changes.
+Everyone taking part is expected to follow the
+[Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 

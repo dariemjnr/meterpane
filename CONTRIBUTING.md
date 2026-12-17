@@ -2,6 +2,9 @@
 
 Thanks for helping. This guide covers how to run, test and send a change.
 
+Everyone who takes part, in issues, pull requests or anywhere else in the
+project, is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Reporting a bug
 
 Open an issue with:
@@ -41,6 +44,8 @@ on Linux with Node.js 20, 22 and 24, and on macOS and Windows with Node.js 22.
 
 The "Limitations" section of the README lists features that aren't there
 yet. Issues labelled "good first issue" are a good place to start too.
+Leave a comment on one before you start, so two people don't work on the
+same thing.
 
 ## Style
 
