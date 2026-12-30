@@ -6,6 +6,11 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `GET /metrics` endpoint exposing CPU, memory, swap, disk, load average, and
+  uptime gauges in Prometheus text exposition format (`text/plain; version=0.0.4`).
+
 ## [0.1.0] - 2026-12-15
 
 ### Added

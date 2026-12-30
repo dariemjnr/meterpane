@@ -7,6 +7,7 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { Sampler } from './stats.js';
+import { formatPrometheusMetrics } from './metrics.js';
 
 const PUBLIC = new URL('../public/', import.meta.url);
 
@@ -118,6 +119,12 @@ export function createDashboard({ host = '127.0.0.1', interval = 2, disks }) {
 		if (path === '/api/stats') {
 			const snap = latest ?? await tick();
 			sendJson(res, req, snap);
+			return;
+		}
+		if (path === '/metrics') {
+			const snap = latest ?? await tick();
+			send(res, req, 200, 'text/plain; version=0.0.4; charset=utf-8', formatPrometheusMetrics(snap),
+				{ 'Cache-Control': 'no-store' });
 			return;
 		}
 		if (path === '/api/history') {
