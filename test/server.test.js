@@ -68,6 +68,17 @@ test('/api/stats returns a snapshot as JSON', async () => {
 	assert.equal(snap.disks.length, 1);
 });
 
+test('/metrics returns Prometheus text format', async () => {
+	const res = await fetch(`${base}/metrics`);
+	assert.equal(res.status, 200);
+	assert.equal(res.headers.get('cache-control'), 'no-store');
+	assert.match(res.headers.get('content-type'), /^text\/plain; version=0\.0\.4/);
+	const body = await res.text();
+	assert.match(body, /# TYPE meterpane_cpu_percent gauge/);
+	assert.match(body, /meterpane_memory_total_bytes \d+/);
+	assert.match(body, /meterpane_uptime_seconds \d+/);
+});
+
 test('/api/history fills up as samples are taken', async () => {
 	await dash.tick();
 	await dash.tick();

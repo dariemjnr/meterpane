@@ -102,6 +102,16 @@ stats; only do this on a network you trust.
 | `GET /api/stats` | The latest reading as JSON |
 | `GET /api/history` | CPU and memory percentages for the last 5 minutes |
 | `GET /api/events` | A Server-Sent Events stream with a `snapshot` event per reading |
+| `GET /metrics` | The latest reading in the Prometheus text exposition format (`text/plain; version=0.0.4`) |
+
+To scrape meterpane from Prometheus:
+
+```yaml
+scrape_configs:
+  - job_name: meterpane
+    static_configs:
+      - targets: ['127.0.0.1:7650']
+```
 
 A reading from `/api/stats` looks like this (shortened):
 
